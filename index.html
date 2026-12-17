@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>/*xy-guard*/(function(){var h=location.hostname;if(h&&h!=='xuexueyin0211.github.io'&&h!=='localhost'&&h!=='127.0.0.1'){document.open();document.write('<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bản sao không chính thức</title><body style="font-family:sans-serif;text-align:center;padding:48px 20px;color:#3b1230;background:#fff7fb"><h2>⚠️ Bản sao không chính thức</h2><p>Trò chơi này thuộc bản quyền 学赢中文 Xueying Zhongwen và chỉ được chơi tại trang chính thức.</p><p><a href="https://xuexueyin0211.github.io/NGU-PHAP-GIAO-TIEP-HSK2/">Chơi bản chính thức ➜</a></p></body>');document.close();throw new Error('unofficial copy');}})();</script>
+<meta name="author" content="学赢中文 Xueying Zhongwen">
+<meta name="copyright" content="© 学赢中文 Xueying Zhongwen. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nối câu nói – câu đáp · HSK2 · Ôn cuối bậc | 学赢中文 Xueying Zhongwen</title>
+<style>
+:root {
+  --ink: #3b1230; --ink-soft: #6b4a5c;
+  --pink-50: #fff7fb; --pink-100: #fdf2f8; --pink-200: #fbcfe8; --pink-300: #f9a8d4;
+  --pink-600: #db2777; --pink-700: #be185d; --pink-800: #9d174d;
+  --ok: #15803d; --ok-bg: #dcfce7; --bad: #be123c; --bad-bg: #ffe4e6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  color: var(--ink); font-size: 15px;
+  background:
+    radial-gradient(ellipse 65% 40% at 85% 8%, rgba(254,243,199,.55), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 8% 90%, rgba(251,207,232,.5), transparent 55%),
+    linear-gradient(180deg, #fffaf5, #fdf2f8);
+  min-height: 100vh; display: flex; justify-content: center; padding: 16px 12px 40px;
+}
+.hz { font-family: "STKaiti", "KaiTi", "Kaiti SC", "楷体", "Noto Serif SC", serif; }
+.app { width: min(680px, 100%); }
+.brand { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--pink-800); font-weight: 800; margin-bottom: 10px; letter-spacing: .02em; }
+.brand .hz { font-size: 26px; }
+.card {
+  background: linear-gradient(165deg, rgba(255,251,245,.95), rgba(253,242,248,.92));
+  border: 1.5px solid rgba(249,168,212,.8); border-radius: 22px; padding: 18px 16px 20px;
+  box-shadow: 0 12px 28px rgba(244,114,182,.16), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.kicker { color: var(--pink-600); font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 4px; text-align: center; }
+h1 { margin: 0 0 6px; color: var(--pink-800); font-size: clamp(22px, 4.5vw, 30px); text-align: center; }
+.lead { color: var(--ink-soft); text-align: center; margin: 0 0 12px; }
+.rule { background: #fff; border: 1.5px dashed var(--pink-300); border-radius: 14px; padding: 10px 14px; margin: 12px 0; line-height: 1.7; }
+.rule b { color: var(--pink-700); }
+.rule .hz { font-size: 30px; }
+.btn {
+  appearance: none; border: none; cursor: pointer; font: inherit; font-weight: 800; color: #fff;
+  background: linear-gradient(180deg, #f472b6, #db2777); border-radius: 14px; padding: 12px 22px;
+  box-shadow: 0 6px 14px rgba(219,39,119,.28); transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 9px 18px rgba(219,39,119,.32); }
+.btn.ghost { background: #fff; color: var(--pink-700); border: 1.5px solid var(--pink-300); box-shadow: none; }
+.center { text-align: center; }
+.progress { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bar { flex: 1; height: 10px; border-radius: 99px; background: var(--pink-200); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #fcd34d, #f472b6); transition: width .35s; }
+.count { font-weight: 800; color: var(--pink-800); white-space: nowrap; }
+.meaning { text-align: center; font-weight: 700; color: var(--pink-800); font-size: 17px; margin: 4px 0 2px; }
+.sub { text-align: center; color: var(--ink-soft); font-size: 13.5px; margin-bottom: 10px; min-height: 20px; }
+.answer {
+  min-height: 92px; background: #fff; border: 2px dashed var(--pink-300); border-radius: 16px;
+  padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; transition: background .2s, border-color .2s;
+}
+.answer.ok { background: var(--ok-bg); border: 2px solid #4ade80; }
+.answer.bad { background: var(--bad-bg); border: 2px solid #fb7185; }
+.answer .ph { color: #c9a3b8; font-size: 14px; }
+.pool { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; min-height: 56px; }
+.tile {
+  appearance: none; font-family: "STKaiti", "KaiTi", "Kaiti SC", "楷体", "Noto Serif SC", serif; font-size: 40px; line-height: 1.1;
+  min-width: 68px; min-height: 68px; padding: 10px 16px; cursor: pointer; color: var(--pink-800);
+  background: linear-gradient(180deg, #fffefb, #ffe4f1); border: 1.5px solid var(--pink-300); border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(244,114,182,.18); transition: transform .12s, box-shadow .12s;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: 0 7px 14px rgba(244,114,182,.26); }
+.tile:disabled { cursor: default; transform: none; }
+.tile.pop { animation: pop .25s ease; }
+@keyframes pop { 0% { transform: scale(.8); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.feedback { margin-top: 14px; border-radius: 14px; padding: 12px 14px; line-height: 1.65; }
+.feedback.ok { background: var(--ok-bg); color: var(--ok); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad); }
+.feedback .hz { font-size: 38px; line-height: 1.3; color: var(--ink); }
+.feedback .py { color: var(--ink-soft); font-size: 14px; }
+.feedback .note { color: var(--ink); font-size: 14px; margin-top: 4px; }
+.row { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.score { font-size: 44px; font-weight: 800; color: var(--pink-700); text-align: center; margin: 4px 0; }
+.review { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.review li { background: #fff; border: 1.5px solid var(--pink-200); border-radius: 12px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; }
+.review li.ok { border-color: #86efac; } .review li.bad { border-color: #fda4af; }
+.review .mk { font-size: 18px; width: 24px; text-align: center; }
+.review .hz { font-size: 30px; }
+.review small { display: block; color: var(--ink-soft); }
+[hidden] { display: none !important; }
+
+.qs { font-family: "STKaiti","KaiTi","Kaiti SC","楷体","Noto Serif SC",serif; font-size: 34px; line-height: 1.75; text-align: center;
+  background:#fff; border:2px dashed var(--pink-300); border-radius:16px; padding:18px 12px; color: var(--ink); }
+.blank { display:inline-block; min-width:56px; border-bottom:3px solid var(--pink-600); margin:0 4px; color:transparent; }
+.fill { color: var(--pink-700); border-bottom:3px solid var(--pink-600); padding:0 4px; font-weight:700; }
+.hint { text-align:center; color: var(--pink-800); font-weight:700; font-size:16px; margin:10px 0 2px; }
+.opts { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin-top:14px; }
+.opt { appearance:none; cursor:pointer; font-family:"STKaiti","KaiTi","Kaiti SC","楷体","Noto Serif SC",serif; font-size:30px; line-height:1.2;
+  min-height:68px; padding:10px 12px; color:var(--pink-800); background:linear-gradient(180deg,#fffefb,#ffe4f1); border:1.5px solid var(--pink-300);
+  border-radius:14px; box-shadow:0 4px 10px rgba(244,114,182,.18); transition: transform .12s, box-shadow .12s; }
+.opt:hover:not(:disabled) { transform: translateY(-2px); box-shadow:0 7px 14px rgba(244,114,182,.26); }
+.opt:disabled { cursor:default; }
+.opt.ok { background: var(--ok-bg); border-color:#4ade80; color: var(--ok); }
+.opt.bad { background: var(--bad-bg); border-color:#fb7185; color: var(--bad); }
+.mboard { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px; }
+.mcol { display:flex; flex-direction:column; gap:10px; }
+.mbtn { appearance:none; cursor:pointer; font-family:"STKaiti","KaiTi","Kaiti SC","楷体","Noto Serif SC",serif; font-size:30px; line-height:1.2;
+  min-height:64px; padding:8px 10px; color:var(--pink-800); background:linear-gradient(180deg,#fffefb,#ffe4f1); border:1.5px solid var(--pink-300);
+  border-radius:14px; box-shadow:0 4px 10px rgba(244,114,182,.18); transition: transform .12s, background .15s; }
+.mbtn.sel { background:#fbcfe8; border-color: var(--pink-600); box-shadow:0 0 0 3px rgba(219,39,119,.25); }
+.mbtn.done { background: var(--ok-bg); border-color:#4ade80; color: var(--ok); cursor:default; }
+.mbtn.bad { background: var(--bad-bg); border-color:#fb7185; color: var(--bad); animation: shake .3s; }
+@keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
+.pairs { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.pairs li { background:#fff; border:1.5px solid #86efac; border-radius:12px; padding:8px 12px; color:var(--ink); }
+.pairs .hz { font-size:26px; }
+.pairs small { color:var(--ink-soft); display:block; }
+@media (max-width: 420px) { .qs { font-size:28px; } .opt, .mbtn { font-size:26px; } }
+.mbtn, .opt { font-size:21px; line-height:1.35; } .qs { font-size:25px; line-height:1.7; } .pairs .hz { font-size:21px; line-height:1.5; }
+@media (max-width: 420px) { .mbtn, .opt { font-size:19px; } .qs { font-size:22px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><span class="hz">学赢中文</span><span>Xueying Zhongwen</span></div>
+
+  <section class="card" id="intro">
+    <p class="kicker">Ngữ pháp · Nối câu nói – câu đáp · HSK2 · Ôn cuối bậc</p>
+    <h1>Câu nói &amp; câu đáp <span class="hz" style="font-size:1.1em">HSK2</span></h1>
+    <p class="lead">Ôn lại các mẫu câu giao tiếp thường gặp ở HSK2. Màn 1: nối mỗi câu nói với câu đáp phù hợp. Màn 2: chọn câu đáp tự nhiên nhất.</p>
+    <div class="rule">
+      <b>Mẹo chọn câu đáp:</b><br>
+      Chú ý từ để hỏi: <span class="hz">为什么</span> → <span class="hz">因为…</span>; <span class="hz">怎么样</span> → nhận xét; <span class="hz">怎么走</span> → chỉ đường; <span class="hz">几点 / 几楼</span> → con số.<br>
+      Chú ý thời gian: <span class="hz">昨天…了</span> (đã xảy ra), <span class="hz">打算 / 明天</span> (sẽ làm), <span class="hz">去过</span> (đã từng).
+    </div>
+    <div class="center"><button class="btn" id="startBtn">Bắt đầu (8 cặp + 10 câu)</button></div>
+  </section>
+
+  <section class="card" id="match" hidden>
+    <div class="progress"><div class="bar"><i id="mFill"></i></div><div class="count" id="mCount"></div></div>
+    <div class="meaning">Màn 1 · Nối câu nói với câu đáp</div>
+    <div class="sub">Chạm một câu nói ở cột trái, rồi chạm câu đáp phù hợp ở cột phải.</div>
+    <div class="mboard"><div class="mcol" id="colL"></div><div class="mcol" id="colR"></div></div>
+    <div class="feedback ok" id="mfb" hidden></div>
+    <div class="row"><button class="btn" id="mNext" hidden>Sang Màn 2</button></div>
+  </section>
+
+  <section class="card" id="play" hidden>
+    <div class="progress"><div class="bar"><i id="barFill"></i></div><div class="count" id="count"></div></div>
+    <div class="meaning" id="stage"></div>
+    <div class="qs" id="qs"></div>
+    <div class="hint" id="hint"></div>
+    <div class="opts" id="opts"></div>
+    <div class="feedback" id="feedback" hidden></div>
+    <div class="row"><button class="btn" id="nextBtn" hidden>Câu tiếp theo</button></div>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <p class="kicker">Kết quả</p>
+    <div class="score" id="score"></div>
+    <p class="lead" id="comment"></p>
+    <ul class="review" id="review"></ul>
+    <div class="row"><button class="btn" id="againBtn">Chơi lại</button></div>
+  </section>
+</div>
+
+<script>
+const DONE = "các mẫu câu giao tiếp HSK2";
+const PAIRS = [{"a": "你周末打算做什么？", "b": "我打算去看电影。", "lab": "你周末打算做什么？　→　我打算去看电影。", "vi": "Kế hoạch", "ex": "", "py": "Nǐ zhōumò dǎsuàn zuò shénme?　→　Wǒ dǎsuàn qù kàn diànyǐng.", "exvi": "«Cuối tuần bạn định làm gì?» → «Tôi định đi xem phim.»"}, {"a": "你怎么没来上课？", "b": "我生病了。", "lab": "你怎么没来上课？　→　我生病了。", "vi": "Hỏi lý do", "ex": "", "py": "Nǐ zěnme méi lái shàngkè?　→　Wǒ shēngbìng le.", "exvi": "«Sao bạn không đến lớp?» → «Tôi bị ốm.»"}, {"a": "请问，去火车站怎么走？", "b": "一直往前走，然后往右拐。", "lab": "请问，去火车站怎么走？　→　一直往前走，然后往右拐。", "vi": "Hỏi đường", "ex": "", "py": "Qǐngwèn, qù huǒchēzhàn zěnme zǒu?　→　Yìzhí wǎng qián zǒu, ránhòu wǎng yòu guǎi.", "exvi": "«Cho hỏi, đi ga tàu thế nào?» → «Đi thẳng rồi rẽ phải.»"}, {"a": "今天天气怎么样？", "b": "很好，不冷也不热。", "lab": "今天天气怎么样？　→　很好，不冷也不热。", "vi": "Thời tiết", "ex": "", "py": "Jīntiān tiānqì zěnmeyàng?　→　Hěn hǎo, bù lěng yě bú rè.", "exvi": "«Hôm nay thời tiết thế nào?» → «Rất tốt, không lạnh cũng không nóng.»"}, {"a": "你去过中国吗？", "b": "去过，我去过北京。", "lab": "你去过中国吗？　→　去过，我去过北京。", "vi": "Kinh nghiệm", "ex": "", "py": "Nǐ qù guo Zhōngguó ma?　→　Qù guo, wǒ qù guo Běijīng.", "exvi": "«Bạn đã từng đến Trung Quốc chưa?» → «Rồi, tôi đã đến Bắc Kinh.»"}, {"a": "这件衣服怎么样？", "b": "很漂亮，就是有点儿贵。", "lab": "这件衣服怎么样？　→　很漂亮，就是有点儿贵。", "vi": "Nhận xét", "ex": "", "py": "Zhè jiàn yīfu zěnmeyàng?　→　Hěn piàoliang, jiùshì yǒudiǎnr guì.", "exvi": "«Cái áo này thế nào?» → «Rất đẹp, chỉ hơi đắt một chút.»"}, {"a": "你想吃米饭还是面条？", "b": "我想吃面条。", "lab": "你想吃米饭还是面条？　→　我想吃面条。", "vi": "Lựa chọn", "ex": "", "py": "Nǐ xiǎng chī mǐfàn háishi miàntiáo?　→　Wǒ xiǎng chī miàntiáo.", "exvi": "«Bạn muốn ăn cơm hay mì?» → «Tôi muốn ăn mì.»"}, {"a": "祝你生日快乐！", "b": "谢谢你！", "lab": "祝你生日快乐！　→　谢谢你！", "vi": "Chúc mừng", "ex": "", "py": "Zhù nǐ shēngrì kuàilè!　→　Xièxie nǐ!", "exvi": "«Chúc bạn sinh nhật vui vẻ!» → «Cảm ơn bạn!»"}];
+const OPTS = [];
+const QUESTIONS = [
+  {"s": "甲：你昨天去哪儿了？　乙：____", "ans": "我去超市买东西了。", "opts": ["我去超市买东西了。", "我打算去看电影。", "很好，不冷也不热。", "去过，我去过北京。"], "full": "甲：你昨天去哪儿了？　乙：我去超市买东西了。", "py": "Nǐ zuótiān qù nǎr le?　→　Wǒ qù chāoshì mǎi dōngxi le.", "vi": "甲 nói: «Hôm qua bạn đi đâu?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Tôi đi siêu thị mua đồ.». 昨天 là việc đã xảy ra nên dùng 了; đáp bằng nơi đã đến."},
+  {"s": "甲：你为什么学汉语？　乙：____", "ans": "因为我想去中国工作。", "opts": ["因为我想去中国工作。", "我想吃面条。", "我生病了。", "谢谢你！"], "full": "甲：你为什么学汉语？　乙：因为我想去中国工作。", "py": "Nǐ wèi shénme xué Hànyǔ?　→　Yīnwèi wǒ xiǎng qù Zhōngguó gōngzuò.", "vi": "甲 nói: «Vì sao bạn học tiếng Hán?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Vì tôi muốn đến Trung Quốc làm việc.». 为什么 hỏi lý do, đáp bằng 因为…."},
+  {"s": "甲：你觉得这个电影怎么样？　乙：____", "ans": "很有意思。", "opts": ["很有意思。", "我生病了。", "我想吃面条。", "一直往前走，然后往右拐。"], "full": "甲：你觉得这个电影怎么样？　乙：很有意思。", "py": "Nǐ juéde zhège diànyǐng zěnmeyàng?　→　Hěn yǒu yìsi.", "vi": "甲 nói: «Bạn thấy bộ phim này thế nào?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Rất thú vị.». 怎么样 hỏi nhận xét, đáp bằng tính từ."},
+  {"s": "甲：你每天几点起床？　乙：____", "ans": "我每天六点起床。", "opts": ["我每天六点起床。", "很漂亮，就是有点儿贵。", "我去超市买东西了。", "谢谢你！"], "full": "甲：你每天几点起床？　乙：我每天六点起床。", "py": "Nǐ měi tiān jǐ diǎn qǐchuáng?　→　Wǒ měi tiān liù diǎn qǐchuáng.", "vi": "甲 nói: «Mỗi ngày bạn dậy lúc mấy giờ?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Mỗi ngày tôi dậy lúc sáu giờ.». 几点 hỏi giờ, đáp bằng giờ + động từ."},
+  {"s": "甲：喂，请问王老师在吗？　乙：____", "ans": "他不在，请你一会儿再打来。", "opts": ["他不在，请你一会儿再打来。", "去过，我去过北京。", "我想吃面条。", "很好，不冷也不热。"], "full": "甲：喂，请问王老师在吗？　乙：他不在，请你一会儿再打来。", "py": "Wéi, qǐngwèn Wáng lǎoshī zài ma?　→　Tā bú zài, qǐng nǐ yíhuìr zài dǎ lái.", "vi": "甲 nói: «A lô, cho hỏi thầy Vương có ở đó không?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Thầy không có đây, bạn lát nữa gọi lại nhé.». Gọi điện hỏi người vắng mặt: 他不在，请你…再打来."},
+  {"s": "甲：你会游泳吗？　乙：____", "ans": "会一点儿，但是游得不太好。", "opts": ["会一点儿，但是游得不太好。", "我每天六点起床。", "我生病了。", "很有意思。"], "full": "甲：你会游泳吗？　乙：会一点儿，但是游得不太好。", "py": "Nǐ huì yóuyǒng ma?　→　Huì yìdiǎnr, dànshì yóu de bú tài hǎo.", "vi": "甲 nói: «Bạn biết bơi không?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Biết một chút, nhưng bơi không giỏi lắm.». 会…吗 đáp 会 / 不会; 游得不太好 dùng bổ ngữ trạng thái."},
+  {"s": "甲：你的房间在几楼？　乙：____", "ans": "在三楼，右边那个。", "opts": ["在三楼，右边那个。", "他不在，请你一会儿再打来。", "我想吃面条。", "去过，我去过北京。"], "full": "甲：你的房间在几楼？　乙：在三楼，右边那个。", "py": "Nǐ de fángjiān zài jǐ lóu?　→　Zài sān lóu, yòubian nàge.", "vi": "甲 nói: «Phòng của bạn ở tầng mấy?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Ở tầng ba, cái bên phải.». 几楼 hỏi tầng, đáp 在 + số + 楼."},
+  {"s": "甲：对不起，我迟到了。　乙：____", "ans": "没关系，快进来吧。", "opts": ["没关系，快进来吧。", "谢谢你！", "我生病了。", "我想吃面条。"], "full": "甲：对不起，我迟到了。　乙：没关系，快进来吧。", "py": "Duìbuqǐ, wǒ chídào le.　→　Méi guānxi, kuài jìnlai ba.", "vi": "甲 nói: «Xin lỗi, tôi đến muộn.». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Không sao, mau vào đi.». Nghe lời xin lỗi thì đáp 没关系."},
+  {"s": "甲：你今天怎么这么高兴？　乙：____", "ans": "因为我考了一百分。", "opts": ["因为我考了一百分。", "我每天六点起床。", "很好，不冷也不热。", "我去超市买东西了。"], "full": "甲：你今天怎么这么高兴？　乙：因为我考了一百分。", "py": "Nǐ jīntiān zěnme zhème gāoxìng?　→　Yīnwèi wǒ kǎo le yì bǎi fēn.", "vi": "甲 nói: «Hôm nay sao bạn vui thế?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Vì tôi được một trăm điểm.». 怎么 hỏi nguyên nhân, đáp bằng 因为…."},
+  {"s": "甲：你们家离学校远吗？　乙：____", "ans": "不远，走路十分钟就到了。", "opts": ["不远，走路十分钟就到了。", "在三楼，右边那个。", "谢谢你！", "很有意思。"], "full": "甲：你们家离学校远吗？　乙：不远，走路十分钟就到了。", "py": "Nǐmen jiā lí xuéxiào yuǎn ma?　→　Bù yuǎn, zǒulù shí fēnzhōng jiù dào le.", "vi": "甲 nói: «Nhà bạn cách trường có xa không?». Chọn câu đáp phù hợp.", "note": "Nghĩa: «Không xa, đi bộ mười phút là tới.». 离 chỉ khoảng cách; 就…了 nhấn mạnh nhanh."}
+];
+const STAGE2 = PAIRS.length ? 'Màn 2 · Chọn câu đáp phù hợp' : 'Chọn từ thích hợp điền vào chỗ trống';
+
+const $ = id => document.getElementById(id);
+const sections = { intro: $('intro'), match: $('match'), play: $('play'), result: $('result') };
+function show(name) { for (const k in sections) sections[k].hidden = k !== name; }
+function shuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+let idx = 0, results = [], locked = false, mistakes = {}, matched = 0, selL = null;
+
+/* ---------- Màn 1: nối cặp ---------- */
+function startMatch() {
+  mistakes = {}; matched = 0; selL = null;
+  $('mfb').hidden = true; $('mNext').hidden = true;
+  $('mCount').textContent = '0/' + PAIRS.length; $('mFill').style.width = '0%';
+  const L = $('colL'), R = $('colR'); L.innerHTML = ''; R.innerHTML = '';
+  shuffle(PAIRS.map((p, i) => i)).forEach(i => L.appendChild(mkBtn(i, PAIRS[i].a, 'L')));
+  shuffle(PAIRS.map((p, i) => i)).forEach(i => R.appendChild(mkBtn(i, PAIRS[i].b, 'R')));
+  show('match');
+}
+function mkBtn(i, text, side) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'mbtn'; b.textContent = text; b.dataset.i = i; b.dataset.side = side;
+  b.addEventListener('click', () => onMatch(b));
+  return b;
+}
+function onMatch(b) {
+  if (b.classList.contains('done')) return;
+  if (b.dataset.side === 'L') {
+    if (selL === b) { b.classList.remove('sel'); selL = null; return; }
+    if (selL) selL.classList.remove('sel');
+    selL = b; b.classList.add('sel'); return;
+  }
+  if (!selL) return;
+  const i = +selL.dataset.i, j = +b.dataset.i;
+  if (i === j) {
+    selL.classList.remove('sel'); selL.classList.add('done'); b.classList.add('done');
+    selL = null; matched++;
+    $('mCount').textContent = matched + '/' + PAIRS.length;
+    $('mFill').style.width = (matched / PAIRS.length * 100) + '%';
+    if (matched === PAIRS.length) finishMatch();
+  } else {
+    mistakes[i] = true;
+    const l = selL; selL = null; l.classList.remove('sel');
+    l.classList.add('bad'); b.classList.add('bad');
+    setTimeout(() => { l.classList.remove('bad'); b.classList.remove('bad'); }, 450);
+  }
+}
+function finishMatch() {
+  const fb = $('mfb');
+  fb.hidden = false;
+  fb.innerHTML = '<b>✔ Đã nối xong! Ghi nhớ các cặp:</b><ul class="pairs">' + PAIRS.map(p =>
+    '<li><span class="hz">' + esc(p.lab) + '</span> · ' + esc(p.vi) + '<small>' + esc(p.py) + '<br>' + esc(p.exvi) + '</small></li>').join('') + '</ul>';
+  $('mNext').hidden = false;
+}
+
+/* ---------- Màn chọn từ ---------- */
+function startPlay() { idx = 0; results = []; show('play'); load(); }
+function load() {
+  const q = QUESTIONS[idx]; locked = false;
+  let opts = q.opts ? q.opts.slice() : [q.ans].concat(shuffle(OPTS.filter(o => o !== q.ans)).slice(0, 3));
+  opts = shuffle(opts);
+  $('count').textContent = (idx + 1) + '/' + QUESTIONS.length;
+  $('barFill').style.width = (idx / QUESTIONS.length * 100) + '%';
+  $('stage').textContent = STAGE2;
+  $('qs').innerHTML = esc(q.s).replace(/____/g, '<span class="blank">＿＿</span>');
+  $('hint').textContent = q.vi;
+  const box = $('opts'); box.innerHTML = '';
+  opts.forEach(o => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = o;
+    b.addEventListener('click', () => pick(b, o));
+    box.appendChild(b);
+  });
+  $('feedback').hidden = true; $('nextBtn').hidden = true;
+}
+function fillSentence(q) {
+  const parts = q.ans.split('…').filter(Boolean); let k = 0;
+  return esc(q.s).replace(/____/g, () => '<span class="fill">' + esc(parts[k++] || '') + '</span>');
+  /* "×" = chỗ trống để trống: vẫn hiện × trong ô, nhưng không đưa vào câu hoàn chỉnh */
+}
+function pick(btn, o) {
+  if (locked) return; locked = true;
+  const q = QUESTIONS[idx], ok = o === q.ans;
+  results.push({ q, ok, mine: o });
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.textContent === q.ans) b.classList.add('ok'); });
+  if (!ok) btn.classList.add('bad');
+  $('qs').innerHTML = fillSentence(q);
+  const fb = $('feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad'); fb.hidden = false;
+  fb.innerHTML = (ok ? '<b>✔ Chính xác!</b>' : '<b>✘ Chưa đúng.</b> Đáp án: <span class="hz" style="font-size:30px">' + esc(q.ans) + '</span>') +
+    '<div class="hz">' + esc(q.full) + '</div><div class="py">' + esc(q.py) + '</div><div class="note">' + esc(q.note) + '</div>';
+  const last = idx === QUESTIONS.length - 1;
+  $('nextBtn').textContent = last ? 'Xem kết quả' : 'Câu tiếp theo'; $('nextBtn').hidden = false;
+  $('barFill').style.width = ((idx + 1) / QUESTIONS.length * 100) + '%';
+}
+function finish() {
+  const mp = PAIRS.filter((p, i) => !mistakes[i]).length, mc = results.filter(r => r.ok).length;
+  const total = PAIRS.length + QUESTIONS.length, n = mp + mc;
+  $('score').textContent = n + '/' + total;
+  $('comment').textContent = n === total ? 'Xuất sắc! Bạn nắm vững ' + DONE + ' rồi!' : n >= Math.ceil(total * 0.7) ? 'Rất tốt! Xem lại các câu sai bên dưới nhé.' : 'Cố lên! Hãy xem lại phần quy tắc ở đầu trang và chơi lại nhé.';
+  let html = '';
+  PAIRS.forEach((p, i) => { if (mistakes[i]) html += '<li class="bad"><span class="mk">✘</span><div><span class="hz">' + esc(p.lab) + '</span><small>' + esc(p.vi) + ' · nối sai ở Màn 1</small></div></li>'; });
+  html += results.map(r => '<li class="' + (r.ok ? 'ok' : 'bad') + '"><span class="mk">' + (r.ok ? '✔' : '✘') + '</span><div><span class="hz">' + esc(r.q.full) + '</span><small>' + esc(r.q.vi) + (r.ok ? '' : ' · Bạn chọn: ' + esc(r.mine)) + '</small></div></li>').join('');
+  $('review').innerHTML = html;
+  show('result');
+}
+function begin() { if (PAIRS.length) startMatch(); else startPlay(); }
+$('startBtn').onclick = begin;
+$('mNext').onclick = startPlay;
+$('nextBtn').onclick = () => { if (idx === QUESTIONS.length - 1) finish(); else { idx++; load(); } };
+$('againBtn').onclick = begin;
+</script>
+<!-- © 学赢中文 Xueying Zhongwen · XY-NGU-PHAP-GIAO-TIEP-HSK2 · All rights reserved -->
+<div class="xy-foot" style="max-width:760px;margin:18px auto 24px;padding:0 16px;text-align:center;font-size:12px;line-height:1.5;color:#9b7a8d">© 学赢中文 Xueying Zhongwen · Bảo lưu mọi quyền. Không sao chép, chỉnh sửa hay đăng lại khi chưa được phép.</div>
+</body>
+</html>
